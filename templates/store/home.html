@@ -1,0 +1,188 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}ShopEase | Premium Modern E-Commerce Store{% endblock %}
+
+{% block content %}
+
+<!-- Hero Banner Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <span class="hero-badge">✨ NEW COLLECTION 2026</span>
+        <h1 class="hero-title">Elevate Your Lifestyle With <span>Curated Quality</span></h1>
+        <p class="hero-subtitle">Discover high-performance electronics, immersive audio, and premium everyday gear engineered for modern living.</p>
+        <div class="hero-cta-group">
+          <a href="#catalog" class="btn-primary">Explore Products ➔</a>
+          <a href="?category=Electronics" class="btn-secondary">Featured Deals</a>
+        </div>
+      </div>
+
+      <div class="hero-image-card">
+        <img src="{% static 'images/products/headphones.svg' %}" alt="Wireless Noise-Canceling Headphones Showcase">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Bar -->
+<section class="features-bar">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🚀</div>
+        <div>
+          <h4 class="feature-title">Express Delivery</h4>
+          <p class="feature-desc">Free shipping on orders over $50</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🛡️</div>
+        <div>
+          <h4 class="feature-title">2-Year Warranty</h4>
+          <p class="feature-desc">100% authentic genuine products</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🔄</div>
+        <div>
+          <h4 class="feature-title">30-Day Returns</h4>
+          <p class="feature-desc">No-questions-asked refund policy</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🎧</div>
+        <div>
+          <h4 class="feature-title">24/7 Support</h4>
+          <p class="feature-desc">Dedicated customer assistance</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Product Catalog Section -->
+<section class="catalog-section" id="catalog">
+  <div class="container">
+
+    <div class="section-header">
+      <div class="section-title-group">
+        <h2>Our Products Catalog</h2>
+        <p>Explore {{ total_products }} curated item{{ total_products|pluralize }} in stock</p>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills & Sorting Control -->
+    <div class="filter-bar">
+      <div class="category-pills">
+        <a 
+          href="{% url 'store:home' %}{% if search_query %}?q={{ search_query }}{% endif %}#catalog" 
+          class="pill-btn {% if not selected_category %}active{% endif %}"
+        >
+          All Products
+        </a>
+        {% for cat in categories %}
+          <a 
+            href="?category={{ cat }}{% if search_query %}&q={{ search_query }}{% endif %}{% if selected_sort %}&sort={{ selected_sort }}{% endif %}#catalog" 
+            class="pill-btn {% if selected_category == cat %}active{% endif %}"
+          >
+            {{ cat }}
+          </a>
+        {% endfor %}
+      </div>
+
+      <form method="GET" class="sort-select-wrapper" id="sortForm">
+        {% if selected_category %}
+          <input type="hidden" name="category" value="{{ selected_category }}">
+        {% endif %}
+        {% if search_query %}
+          <input type="hidden" name="q" value="{{ search_query }}">
+        {% endif %}
+        
+        <label for="sortSelect">Sort By:</label>
+        <select name="sort" id="sortSelect" class="select-control" onchange="document.getElementById('sortForm').submit();">
+          <option value="" {% if not selected_sort %}selected{% endif %}>Featured</option>
+          <option value="price_asc" {% if selected_sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+          <option value="price_desc" {% if selected_sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+          <option value="rating" {% if selected_sort == 'rating' %}selected{% endif %}>Highest Rated</option>
+          <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Newest Arrivals</option>
+          <option value="name" {% if selected_sort == 'name' %}selected{% endif %}>Name: A to Z</option>
+        </select>
+      </form>
+    </div>
+
+    {% if search_query %}
+      <div style="margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; background-color: var(--accent-light); padding: 0.75rem 1.25rem; border-radius: var(--radius-md); border: 1px solid #bfdbfe;">
+        <span style="font-size: 0.9375rem; color: var(--accent-hover);">
+          Search results for "<strong>{{ search_query }}</strong>" ({{ total_products }} found)
+        </span>
+        <a href="{% url 'store:home' %}#catalog" style="font-size: 0.8125rem; font-weight: 600; color: var(--accent-hover); text-decoration: underline;">Clear Search</a>
+      </div>
+    {% endif %}
+
+    <!-- Products Grid -->
+    {% if products %}
+      <div class="products-grid">
+        {% for product in products %}
+          <div class="product-card">
+            <div class="card-image-wrap">
+              <a href="{% url 'store:product_detail' product.id %}">
+                <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+              </a>
+              {% if product.old_price and product.old_price > product.price %}
+                <span class="badge-discount">-{{ product.discount_percent }}% OFF</span>
+              {% endif %}
+            </div>
+
+            <div class="card-body">
+              <span class="badge-category">{{ product.category }}</span>
+              <h3 class="product-title">
+                <a href="{% url 'store:product_detail' product.id %}">{{ product.name }}</a>
+              </h3>
+
+              <div class="rating-row">
+                <span class="stars">★★★★★</span>
+                <span class="rating-count">({{ product.rating }})</span>
+              </div>
+
+              <div class="card-footer">
+                <div class="price-group">
+                  <span class="current-price">${{ product.price }}</span>
+                  {% if product.old_price %}
+                    <span class="old-price">${{ product.old_price }}</span>
+                  {% endif %}
+                </div>
+
+                <div style="display: flex; gap: 0.375rem;">
+                  <a href="{% url 'store:product_detail' product.id %}" class="btn-view-details" title="View Details">Details</a>
+                  <button 
+                    type="button" 
+                    class="btn-add-cart ajax-add-cart" 
+                    data-product-id="{{ product.id }}"
+                    title="Add to Cart"
+                  >
+                    + Add
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <h3>No Products Found</h3>
+        <p>We couldn't find any products matching your current filters or search query.</p>
+        <a href="{% url 'store:home' %}" class="btn-primary">View All Products</a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

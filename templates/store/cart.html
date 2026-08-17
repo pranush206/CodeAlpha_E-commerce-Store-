@@ -1,0 +1,124 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Shopping Cart | ShopEase{% endblock %}
+
+{% block content %}
+<section class="cart-section">
+  <div class="container">
+
+    <div style="margin-bottom: 2rem;">
+      <h1 style="font-size: 2rem; font-weight: 800;">Shopping Cart</h1>
+      <p style="color: var(--text-muted);">Review your items and proceed to checkout</p>
+    </div>
+
+    {% if cart_count > 0 %}
+      <div class="cart-layout">
+        <!-- Cart Items Table -->
+        <div class="cart-table-card">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in cart %}
+                <tr>
+                  <td>
+                    <div class="cart-product-cell">
+                      <a href="{% url 'store:product_detail' item.product.id %}">
+                        <img src="{{ item.product.image }}" alt="{{ item.product.name }}" class="cart-thumb">
+                      </a>
+                      <div>
+                        <h4 class="cart-item-title">
+                          <a href="{% url 'store:product_detail' item.product.id %}">{{ item.product.name }}</a>
+                        </h4>
+                        <form action="{% url 'store:cart_remove' item.product.id %}" method="POST" style="display: inline;">
+                          {% csrf_token %}
+                          <button type="submit" class="btn-remove-item">✕ Remove</button>
+                        </form>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="font-weight: 600;">${{ item.price }}</td>
+                  <td>
+                    <div class="qty-control" style="width: fit-content;">
+                      <button type="button" class="qty-btn btn-qty-dec">-</button>
+                      <input 
+                        type="number" 
+                        class="qty-input cart-qty-input" 
+                        data-product-id="{{ item.product.id }}"
+                        value="{{ item.quantity }}" 
+                        min="1" 
+                        max="{{ item.product.stock }}"
+                      >
+                      <button type="button" class="qty-btn btn-qty-inc">+</button>
+                    </div>
+                  </td>
+                  <td style="font-weight: 800; font-size: 1.0625rem; color: var(--text-primary);" id="item-total-{{ item.product.id }}">
+                    ${{ item.total_price }}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Right Side: Order Summary Card -->
+        <div class="summary-card">
+          <h3 class="summary-title">Order Summary</h3>
+
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">${{ subtotal }}</span>
+          </div>
+
+          <div class="summary-line">
+            <span>Estimated Delivery</span>
+            <span id="cartShipping">
+              {% if shipping_cost == 0 %}
+                <strong style="color: #047857;">FREE</strong>
+              {% else %}
+                ${{ shipping_cost }}
+              {% endif %}
+            </span>
+          </div>
+
+          {% if shipping_cost > 0 %}
+            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1rem;">
+              💡 Add ${{ 50|add:"-"|add:subtotal }} more to your order for <strong>FREE Shipping</strong>!
+            </p>
+          {% endif %}
+
+          <div class="summary-total-line">
+            <span>Total</span>
+            <span id="cartGrandTotal" style="color: var(--accent-primary);">${{ grand_total }}</span>
+          </div>
+
+          <a href="{% url 'store:checkout' %}" class="btn-primary btn-full btn-lg">
+            Proceed to Checkout ➔
+          </a>
+
+          <a href="{% url 'store:home' %}#catalog" class="btn-secondary btn-full" style="color: var(--text-primary); border-color: var(--border-color); margin-top: 0.75rem;">
+            ← Continue Shopping
+          </a>
+        </div>
+      </div>
+    {% else %}
+      <div class="empty-state" style="padding: 5rem 1rem;">
+        <div class="empty-icon">🛒</div>
+        <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;">Your Shopping Cart is Empty</h2>
+        <p style="color: var(--text-muted); max-width: 420px; margin: 0 auto 2rem;">Looks like you haven't added any products to your cart yet. Explore our latest collection and find something you love!</p>
+        <a href="{% url 'store:home' %}#catalog" class="btn-primary btn-lg">
+          Start Shopping ➔
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}

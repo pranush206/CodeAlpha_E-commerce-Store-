@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="canvasUpper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#0f172a" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  
+  <g filter="url(#shadow)">
+    <!-- Shoe Upper Body -->
+    <path d="M 130 380 C 140 290, 210 260, 280 260 C 330 260, 360 280, 420 320 C 470 340, 490 380, 470 395 C 440 405, 150 405, 130 380 Z" fill="url(#canvasUpper)"/>
+    
+    <!-- White Toe Cap -->
+    <path d="M 430 327 Q 490 355 465 400 L 410 400 Z" fill="#ffffff"/>
+
+    <!-- Collar -->
+    <path d="M 230 265 C 250 220, 290 220, 310 260 Z" fill="#3b82f6"/>
+
+    <!-- Laces & Eyelets -->
+    <circle cx="270" cy="275" r="4" fill="#ffffff"/>
+    <circle cx="295" cy="290" r="4" fill="#ffffff"/>
+    <circle cx="320" cy="305" r="4" fill="#ffffff"/>
+    <line x1="270" y1="275" x2="310" y2="295" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <line x1="295" y1="290" x2="335" y2="310" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Sole -->
+    <path d="M 110 380 C 110 380, 130 380, 160 385 C 230 395, 390 395, 470 395 C 500 395, 510 405, 480 420 C 430 430, 140 430, 105 400 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M 110 405 L 485 405" stroke="#ef4444" stroke-width="4"/>
+  </g>
+</svg>

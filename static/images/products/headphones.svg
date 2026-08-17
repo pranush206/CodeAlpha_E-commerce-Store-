@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="headband" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="earcup" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  
+  <g filter="url(#shadow)">
+    <!-- Headband -->
+    <path d="M 180 320 A 130 130 0 0 1 420 320" fill="none" stroke="url(#headband)" stroke-width="28" stroke-linecap="round"/>
+    <path d="M 200 290 A 110 110 0 0 1 400 290" fill="none" stroke="#475569" stroke-width="8" opacity="0.5"/>
+    
+    <!-- Left Stem -->
+    <rect x="165" y="310" width="22" height="60" rx="6" fill="url(#headband)"/>
+    <rect x="172" y="320" width="8" height="40" rx="3" fill="url(#accent)"/>
+
+    <!-- Right Stem -->
+    <rect x="413" y="310" width="22" height="60" rx="6" fill="url(#headband)"/>
+    <rect x="420" y="320" width="8" height="40" rx="3" fill="url(#accent)"/>
+
+    <!-- Left Earcup Outer -->
+    <rect x="140" y="350" width="70" height="110" rx="35" fill="url(#earcup)"/>
+    <rect x="155" y="362" width="40" height="86" rx="20" fill="#0f172a"/>
+    <circle cx="175" cy="405" r="10" fill="url(#accent)"/>
+
+    <!-- Right Earcup Outer -->
+    <rect x="390" y="350" width="70" height="110" rx="35" fill="url(#earcup)"/>
+    <rect x="405" y="362" width="40" height="86" rx="20" fill="#0f172a"/>
+    <circle cx="425" cy="405" r="10" fill="url(#accent)"/>
+  </g>
+</svg>

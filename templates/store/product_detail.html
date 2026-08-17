@@ -1,0 +1,115 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | ShopEase{% endblock %}
+
+{% block content %}
+<section class="detail-section">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a href="{% url 'store:home' %}">Home</a>
+      <span>/</span>
+      <a href="{% url 'store:home' %}?category={{ product.category }}">{{ product.category }}</a>
+      <span>/</span>
+      <span style="color: var(--text-primary); font-weight: 600;">{{ product.name }}</span>
+    </nav>
+
+    <!-- Detail Box Grid -->
+    <div class="detail-grid">
+      <!-- Left: Large Image -->
+      <div class="detail-image-box">
+        <img src="{{ product.image }}" alt="{{ product.name }}">
+      </div>
+
+      <!-- Right: Product Info -->
+      <div class="detail-info-box">
+        <span class="badge-category" style="font-size: 0.875rem; margin-bottom: 0.5rem;">{{ product.category }}</span>
+        <h1 class="detail-title">{{ product.name }}</h1>
+
+        <div class="detail-meta">
+          <div class="rating-row" style="margin-bottom: 0;">
+            <span class="stars">★★★★★</span>
+            <span class="rating-count"><strong>{{ product.rating }}</strong> ({{ product.reviews_count }} customer reviews)</span>
+          </div>
+
+          {% if product.in_stock %}
+            <span class="stock-badge in-stock">✓ In Stock ({{ product.stock }} available)</span>
+          {% else %}
+            <span class="stock-badge out-of-stock">✕ Out of Stock</span>
+          {% endif %}
+        </div>
+
+        <div class="detail-price-box">
+          <span class="detail-price">${{ product.price }}</span>
+          {% if product.old_price %}
+            <span class="detail-old-price">${{ product.old_price }}</span>
+            <span style="background-color: #fee2e2; color: #b91c1c; font-size: 0.8125rem; font-weight: 700; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm);">
+              Save ${{ product.old_price|add:"-"|add:product.price }} ({{ product.discount_percent }}% OFF)
+            </span>
+          {% endif %}
+        </div>
+
+        <p class="detail-description">
+          {{ product.description }}
+        </p>
+
+        <!-- Quantity Picker & Add to Cart -->
+        <div class="quantity-wrapper">
+          <span class="quantity-label">Quantity:</span>
+          <div class="qty-control">
+            <button type="button" class="qty-btn btn-qty-dec">-</button>
+            <input type="number" id="qty-input-{{ product.id }}" class="qty-input" value="1" min="1" max="{{ product.stock }}">
+            <button type="button" class="qty-btn btn-qty-inc">+</button>
+          </div>
+        </div>
+
+        <div class="detail-actions">
+          <button 
+            type="button" 
+            class="btn-primary btn-lg ajax-add-cart" 
+            data-product-id="{{ product.id }}"
+            {% if not product.in_stock %}disabled style="opacity: 0.5; cursor: not-allowed;"{% endif %}
+          >
+            🛒 Add to Cart
+          </button>
+          <a href="{% url 'store:home' %}#catalog" class="btn-secondary btn-lg" style="color: var(--text-primary); border-color: var(--border-color);">
+            ← Continue Shopping
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    {% if related_products %}
+      <div class="related-section">
+        <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 1.5rem;">Similar Products You Might Like</h3>
+        <div class="products-grid">
+          {% for item in related_products %}
+            <div class="product-card">
+              <div class="card-image-wrap">
+                <a href="{% url 'store:product_detail' item.id %}">
+                  <img src="{{ item.image }}" alt="{{ item.name }}" loading="lazy">
+                </a>
+              </div>
+
+              <div class="card-body">
+                <span class="badge-category">{{ item.category }}</span>
+                <h3 class="product-title">
+                  <a href="{% url 'store:product_detail' item.id %}">{{ item.name }}</a>
+                </h3>
+
+                <div class="card-footer">
+                  <span class="current-price">${{ item.price }}</span>
+                  <a href="{% url 'store:product_detail' item.id %}" class="btn-view-details">View Details</a>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}

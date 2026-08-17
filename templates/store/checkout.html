@@ -1,0 +1,182 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Checkout | ShopEase{% endblock %}
+
+{% block content %}
+<section class="checkout-section">
+  <div class="container">
+
+    <div style="margin-bottom: 2rem;">
+      <h1 style="font-size: 2rem; font-weight: 800;">Checkout</h1>
+      <p style="color: var(--text-muted);">Please enter your shipping address and contact details</p>
+    </div>
+
+    <form action="{% url 'store:checkout' %}" method="POST" id="checkoutForm">
+      {% csrf_token %}
+
+      <div class="checkout-grid">
+        <!-- Customer Delivery Information Form -->
+        <div class="checkout-form-card">
+          <div class="form-header">
+            <h2>Shipping Address</h2>
+            <p>Where should we deliver your order?</p>
+          </div>
+
+          <div class="form-grid">
+            <!-- Full Name -->
+            <div class="form-group full-width">
+              <label for="customer_name">Full Name *</label>
+              <input 
+                type="text" 
+                id="customer_name" 
+                name="customer_name" 
+                class="form-control" 
+                value="{{ form_data.customer_name|default:'' }}" 
+                placeholder="e.g. Alex Morgan"
+                required
+              >
+              <span class="form-error">{{ errors.customer_name|default:'' }}</span>
+            </div>
+
+            <!-- Email Address -->
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                class="form-control" 
+                value="{{ form_data.email|default:'' }}" 
+                placeholder="alex@example.com"
+                required
+              >
+              <span class="form-error">{{ errors.email|default:'' }}</span>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input 
+                type="tel" 
+                id="phone" 
+                name="phone" 
+                class="form-control" 
+                value="{{ form_data.phone|default:'' }}" 
+                placeholder="+1 (555) 019-2834"
+                required
+              >
+              <span class="form-error">{{ errors.phone|default:'' }}</span>
+            </div>
+
+            <!-- Street Address -->
+            <div class="form-group full-width">
+              <label for="address">Street Address *</label>
+              <textarea 
+                id="address" 
+                name="address" 
+                class="form-control" 
+                rows="3" 
+                placeholder="Apartment, suite, street address"
+                required
+              >{{ form_data.address|default:'' }}</textarea>
+              <span class="form-error">{{ errors.address|default:'' }}</span>
+            </div>
+
+            <!-- City -->
+            <div class="form-group">
+              <label for="city">City *</label>
+              <input 
+                type="text" 
+                id="city" 
+                name="city" 
+                class="form-control" 
+                value="{{ form_data.city|default:'' }}" 
+                placeholder="New York"
+                required
+              >
+              <span class="form-error">{{ errors.city|default:'' }}</span>
+            </div>
+
+            <!-- State -->
+            <div class="form-group">
+              <label for="state">State / Province *</label>
+              <input 
+                type="text" 
+                id="state" 
+                name="state" 
+                class="form-control" 
+                value="{{ form_data.state|default:'' }}" 
+                placeholder="NY"
+                required
+              >
+              <span class="form-error">{{ errors.state|default:'' }}</span>
+            </div>
+
+            <!-- Pincode / Zip -->
+            <div class="form-group full-width">
+              <label for="pincode">Pincode / ZIP Code *</label>
+              <input 
+                type="text" 
+                id="pincode" 
+                name="pincode" 
+                class="form-control" 
+                value="{{ form_data.pincode|default:'' }}" 
+                placeholder="10001"
+                required
+              >
+              <span class="form-error">{{ errors.pincode|default:'' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Order Items Summary Sidebar -->
+        <div class="summary-card">
+          <h3 class="summary-title">Your Order Summary</h3>
+
+          <div class="checkout-items-list">
+            {% for item in cart %}
+              <div class="checkout-item">
+                <div class="checkout-item-info">
+                  <img src="{{ item.product.image }}" alt="{{ item.product.name }}" style="width: 2.75rem; height: 2.75rem; border-radius: var(--radius-sm); object-fit: cover;">
+                  <div>
+                    <h5 class="checkout-item-title">{{ item.product.name }}</h5>
+                    <span class="checkout-item-qty">Qty: {{ item.quantity }} × ${{ item.price }}</span>
+                  </div>
+                </div>
+                <span style="font-weight: 700; font-size: 0.9375rem;">${{ item.total_price }}</span>
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span>${{ subtotal }}</span>
+          </div>
+
+          <div class="summary-line">
+            <span>Delivery</span>
+            <span>
+              {% if shipping_cost == 0 %}
+                <strong style="color: #047857;">FREE</strong>
+              {% else %}
+                ${{ shipping_cost }}
+              {% endif %}
+            </span>
+          </div>
+
+          <div class="summary-total-line">
+            <span>Final Total</span>
+            <span style="color: var(--accent-primary);">${{ grand_total }}</span>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full btn-lg" style="margin-top: 1.5rem;">
+            Place Order Now ➔
+          </button>
+        </div>
+      </div>
+    </form>
+
+  </div>
+</section>
+{% endblock %}

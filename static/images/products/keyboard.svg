@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="case" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#0f172a" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  
+  <g filter="url(#shadow)" transform="rotate(-10 300 300)">
+    <!-- Main Keyboard Frame -->
+    <rect x="90" y="210" width="420" height="180" rx="18" fill="url(#case)" stroke="#334155" stroke-width="4"/>
+
+    <!-- Key Matrix Grid -->
+    <g fill="#334155" stroke="#475569" stroke-width="1.5" rx="3">
+      <!-- Row 1 -->
+      <rect x="110" y="230" width="22" height="22" rx="4" fill="#3b82f6"/>
+      <rect x="137" y="230" width="22" height="22" rx="4"/>
+      <rect x="164" y="230" width="22" height="22" rx="4"/>
+      <rect x="191" y="230" width="22" height="22" rx="4"/>
+      <rect x="218" y="230" width="22" height="22" rx="4"/>
+      <rect x="245" y="230" width="22" height="22" rx="4"/>
+      <rect x="272" y="230" width="22" height="22" rx="4"/>
+      <rect x="299" y="230" width="22" height="22" rx="4"/>
+      <rect x="326" y="230" width="22" height="22" rx="4"/>
+      <rect x="353" y="230" width="22" height="22" rx="4"/>
+      <rect x="380" y="230" width="22" height="22" rx="4"/>
+      <rect x="407" y="230" width="22" height="22" rx="4"/>
+      <rect x="434" y="230" width="56" height="22" rx="4" fill="#ef4444"/>
+
+      <!-- Row 2 -->
+      <rect x="110" y="257" width="34" height="22" rx="4"/>
+      <rect x="149" y="257" width="22" height="22" rx="4"/>
+      <rect x="176" y="257" width="22" height="22" rx="4"/>
+      <rect x="203" y="257" width="22" height="22" rx="4"/>
+      <rect x="230" y="257" width="22" height="22" rx="4"/>
+      <rect x="257" y="257" width="22" height="22" rx="4"/>
+      <rect x="284" y="257" width="22" height="22" rx="4"/>
+      <rect x="311" y="257" width="22" height="22" rx="4"/>
+      <rect x="338" y="257" width="22" height="22" rx="4"/>
+      <rect x="365" y="257" width="22" height="22" rx="4"/>
+      <rect x="392" y="257" width="22" height="22" rx="4"/>
+      <rect x="419" y="257" width="71" height="22" rx="4" fill="#3b82f6"/>
+
+      <!-- Row 3 -->
+      <rect x="110" y="284" width="44" height="22" rx="4"/>
+      <rect x="159" y="284" width="22" height="22" rx="4"/>
+      <rect x="186" y="284" width="22" height="22" rx="4"/>
+      <rect x="213" y="284" width="22" height="22" rx="4"/>
+      <rect x="240" y="284" width="22" height="22" rx="4"/>
+      <rect x="267" y="284" width="22" height="22" rx="4"/>
+      <rect x="294" y="284" width="22" height="22" rx="4"/>
+      <rect x="321" y="284" width="22" height="22" rx="4"/>
+      <rect x="348" y="284" width="22" height="22" rx="4"/>
+      <rect x="375" y="284" width="22" height="22" rx="4"/>
+      <rect x="402" y="284" width="88" height="22" rx="4" fill="#10b981"/>
+
+      <!-- Row 4 (Space bar row) -->
+      <rect x="110" y="311" width="30" height="22" rx="4"/>
+      <rect x="145" y="311" width="30" height="22" rx="4"/>
+      <rect x="180" y="311" width="30" height="22" rx="4"/>
+      <rect x="215" y="311" width="160" height="22" rx="4" fill="#f59e0b"/>
+      <rect x="380" y="311" width="30" height="22" rx="4"/>
+      <rect x="415" y="311" width="30" height="22" rx="4"/>
+      <rect x="450" y="311" width="40" height="22" rx="4"/>
+    </g>
+
+    <!-- RGB Underglow Light Effect -->
+    <rect x="100" y="360" width="400" height="6" rx="3" fill="#3b82f6" opacity="0.8"/>
+  </g>
+</svg>

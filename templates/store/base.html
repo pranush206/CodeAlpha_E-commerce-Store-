@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ShopEase | Modern E-Commerce Store{% endblock %}</title>
+  <meta name="description" content="ShopEase - Discover curated premium products for modern living. Fast delivery, 100% genuine quality.">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛍️</text></svg>">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    ⚡ FREE Shipping on all orders over <strong>$50</strong> | 30-Day Hassle-Free Returns
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <!-- Logo -->
+      <a href="{% url 'store:home' %}" class="brand-logo">
+        <span class="logo-icon">S</span>
+        <span>ShopEase</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links">
+        <li><a href="{% url 'store:home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' and not selected_category %}active{% endif %}">Home</a></li>
+        <li><a href="{% url 'store:home' %}#catalog" class="nav-link">Shop</a></li>
+        <li><a href="{% url 'store:home' %}?category=Electronics" class="nav-link {% if selected_category == 'Electronics' %}active{% endif %}">Electronics</a></li>
+        <li><a href="{% url 'store:home' %}?category=Audio" class="nav-link {% if selected_category == 'Audio' %}active{% endif %}">Audio</a></li>
+        <li><a href="{% url 'store:home' %}?category=Footwear" class="nav-link {% if selected_category == 'Footwear' %}active{% endif %}">Footwear</a></li>
+      </ul>
+
+      <!-- Search Bar -->
+      <form action="{% url 'store:home' %}" method="GET" class="nav-search-form">
+        <span class="nav-search-icon">🔍</span>
+        <input 
+          type="text" 
+          name="q" 
+          placeholder="Search products..." 
+          value="{{ search_query }}" 
+          class="nav-search-input"
+          autocomplete="off"
+        >
+      </form>
+
+      <!-- Right Actions -->
+      <div class="nav-actions">
+        <!-- Cart Button -->
+        <a href="{% url 'store:cart_detail' %}" class="btn-cart-badge">
+          <span>🛒 Cart</span>
+          <span class="cart-count" id="cartBadgeCount">{{ cart_count }}</span>
+        </a>
+
+        <!-- Hamburger for Mobile -->
+        <button class="btn-icon hamburger-btn" id="hamburgerBtn" aria-label="Toggle Navigation Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-nav" id="mobileNav">
+      <form action="{% url 'store:home' %}" method="GET" style="margin-bottom: 1rem;">
+        <input 
+          type="text" 
+          name="q" 
+          placeholder="Search products..." 
+          value="{{ search_query }}" 
+          class="nav-search-input"
+          style="width: 100%;"
+        >
+      </form>
+      <ul class="mobile-nav-links">
+        <li><a href="{% url 'store:home' %}" class="nav-link">Home</a></li>
+        <li><a href="{% url 'store:home' %}#catalog" class="nav-link">All Products</a></li>
+        <li><a href="{% url 'store:home' %}?category=Electronics" class="nav-link">Electronics</a></li>
+        <li><a href="{% url 'store:home' %}?category=Audio" class="nav-link">Audio</a></li>
+        <li><a href="{% url 'store:home' %}?category=Footwear" class="nav-link">Footwear</a></li>
+        <li><a href="{% url 'store:home' %}?category=Accessories" class="nav-link">Accessories</a></li>
+        <li><a href="{% url 'store:cart_detail' %}" class="nav-link">Shopping Cart ({{ cart_count }})</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Django Messages Container -->
+  {% if messages %}
+    <div class="container" style="margin-top: 1.5rem;">
+      {% for message in messages %}
+        <div style="padding: 0.875rem 1.25rem; border-radius: var(--radius-md); font-weight: 600; font-size: 0.875rem; margin-bottom: 0.5rem; 
+                    {% if message.tags == 'success' %}background-color: #d1fae5; color: #065f46; border: 1px solid #a7f3d0;{% elif message.tags == 'warning' %}background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a;{% else %}background-color: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Main Content -->
+  <main style="flex: 1;">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="{% url 'store:home' %}" class="brand-logo">
+            <span class="logo-icon">S</span>
+            <span>ShopEase</span>
+          </a>
+          <p>Elevating daily living with carefully designed, high-performance lifestyle products and hardware.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'store:home' %}">Home</a></li>
+            <li><a href="{% url 'store:home' %}#catalog">Products Catalog</a></li>
+            <li><a href="{% url 'store:cart_detail' %}">Shopping Cart</a></li>
+            <li><a href="{% url 'store:checkout' %}">Checkout</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Categories</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'store:home' %}?category=Electronics">Electronics</a></li>
+            <li><a href="{% url 'store:home' %}?category=Audio">Audio Equipment</a></li>
+            <li><a href="{% url 'store:home' %}?category=Footwear">Footwear & Sports</a></li>
+            <li><a href="{% url 'store:home' %}?category=Accessories">Everyday Accessories</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 ShopEase Inc. All rights reserved.</p>
+        <p>Built with Python, Django, HTML5 & Vanilla CSS/JS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
